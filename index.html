@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bâtir avec Dieu — L'ebook pour le chrétien entrepreneur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8962E;
+    --gold-light: #D4B05A;
+    --gold-pale: #F5EDD6;
+    --dark: #0E0C09;
+    --dark-2: #1A1710;
+    --dark-3: #26231A;
+    --cream: #FAF7F0;
+    --cream-2: #F0EAD6;
+    --text: #1A1710;
+    --text-muted: #6B6250;
+    --text-light: #9A8E76;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 20%, rgba(184,150,46,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-cross {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    color: var(--cream);
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-dash {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 36px auto;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.7s;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: #B0A48A;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .hero-cta-group {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hero-price-note {
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-verse {
+    position: absolute;
+    bottom: 32px;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-style: italic;
+    color: #4A4435;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  /* ── SECTION COMMUNE ── */
+  .section {
+    padding: 96px 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-wide {
+    padding: 96px 24px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .display {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .display em { font-style: italic; color: var(--gold); }
+
+  .body-text {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-top: 24px;
+  }
+
+  /* ── DOULEURS ── */
+  .pain-section {
+    background: var(--dark-2);
+    padding: 96px 24px;
+  }
+
+  .pain-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .pain-list {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pain-item {
+    border-top: 1px solid #2E2B22;
+    padding: 24px 0;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .pain-item.visible { opacity: 1; transform: translateX(0); }
+
+  .pain-mark {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    min-width: 28px;
+    padding-top: 4px;
+  }
+
+  .pain-text {
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-style: italic;
+    font-weight: 300;
+    color: #C8BEA6;
+    line-height: 1.5;
+  }
+
+  /* ── VERSE BREAK ── */
+  .verse-break {
+    background: var(--gold-pale);
+    padding: 72px 24px;
+    text-align: center;
+  }
+
+  .verse-break blockquote {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3.5vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--dark);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .verse-break cite {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 24px;
+    font-style: normal;
+  }
+
+  /* ── CHAPITRES ── */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--cream-2);
+    border: 1px solid var(--cream-2);
+    margin-top: 52px;
+  }
+
+  .ch-card {
+    background: var(--cream);
+    padding: 36px 32px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .ch-card.visible { opacity: 1; transform: translateY(0); }
+
+  .ch-card:hover { background: var(--gold-pale); }
+
+  .ch-num-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .ch-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .ch-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── BONUS ── */
+  .bonus-section {
+    background: var(--dark);
+    padding: 96px 24px;
+  }
+
+  .bonus-inner { max-width: 760px; margin: 0 auto; }
+
+  .bonus-card {
+    border: 1px solid #3A3520;
+    padding: 40px;
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .bonus-badge {
+    position: absolute;
+    top: -12px;
+    left: 40px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+  }
+
+  .bonus-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .bonus-desc {
+    font-size: 15px;
+    color: #8A8070;
+    line-height: 1.8;
+  }
+
+  .prayers-list {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prayer-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .prayer-cross {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 16px;
+  }
+
+  .prayer-text {
+    font-size: 14px;
+    color: #B0A48A;
+  }
+
+  /* ── AUTORITÉ ── */
+  .authority-section {
+    background: var(--cream-2);
+    padding: 96px 24px;
+  }
+
+  .authority-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .authority-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .authority-text .display { font-size: clamp(28px, 4vw, 40px); }
+
+  .credential {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #D8CEB8;
+  }
+
+  .cred-mark {
+    width: 4px;
+    height: 40px;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .cred-body {}
+  .cred-title { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 4px; }
+  .cred-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── OFFRE / PRIX ── */
+  .offer-section {
+    background: var(--dark);
+    padding: 96px 24px;
+    text-align: center;
+  }
+
+  .offer-box {
+    max-width: 520px;
+    margin: 52px auto 0;
+    border: 1px solid var(--gold);
+    padding: 52px 48px;
+    position: relative;
+  }
+
+  .offer-box::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    padding: 0 12px;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .offer-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .offer-price {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin: 24px 0 8px;
+  }
+
+  .offer-price-note {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5A5240;
+    margin-bottom: 36px;
+  }
+
+  .offer-includes {
+    text-align: left;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .offer-line {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .offer-check {
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .offer-line-text {
+    font-size: 14px;
+    color: #B0A48A;
+    line-height: 1.5;
+  }
+
+  .offer-line-text strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .offer-divider {
+    width: 40px;
+    height: 1px;
+    background: #3A3520;
+    margin: 0 auto 32px;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-section {
+    background: var(--gold-pale);
+    padding: 96px 24px;
+    text-align: center;
+  }
+
+  .final-section .display {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .final-section .body-text {
+    max-width: 500px;
+    margin: 24px auto 0;
+    text-align: center;
+  }
+
+  .final-cta-group {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .final-note {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: #4A4435;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── STICKY NAV ── */
+  .sticky-cta {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+
+  .sticky-cta.show { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+  @media (max-width: 600px) {
+    .section { padding: 64px 20px; }
+    .offer-box { padding: 36px 24px; }
+    .chapters-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#offre" class="btn-primary" style="font-size:12px;padding:14px 28px;">Obtenir l'ebook →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-cross">✦ &nbsp; Une invitation divine &nbsp; ✦</div>
+  <h1 class="hero-title">Bâtir<br><em>avec Dieu</em></h1>
+  <div class="hero-dash"></div>
+  <p class="hero-sub">Le guide du chrétien entrepreneur — pour aligner ta vision avec le ciel et construire une entreprise qui glorifie Dieu.</p>
+  <div class="hero-cta-group">
+    <a href="#offre" class="btn-primary">Je veux l'ebook</a>
+    <span class="hero-price-note">Téléchargement immédiat · PDF · 9€ seulement</span>
+  </div>
+  <div class="hero-verse">« Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence. » — Romains 12:2</div>
+</section>
+
+<!-- DOULEURS -->
+<section class="pain-section">
+  <div class="pain-inner">
+    <p class="eyebrow reveal">Tu te reconnais ?</p>
+    <h2 class="display reveal" style="color:var(--cream);">Ces questions que tu portes<br><em>en silence.</em></h2>
+    <div class="pain-list">
+      <div class="pain-item">
+        <span class="pain-mark">01</span>
+        <p class="pain-text">"J'ai un rêve, mais je ne sais pas si c'est vraiment Dieu qui parle — ou juste moi."</p>
+      </div>
+      <div class="pain-item">
+        <span class="pain-mark">02</span>
+        <p class="pain-text">"J'ai peur d'entreprendre sans Sa bénédiction. Et si je me trompais ?"</p>
+      </div>
+      <div class="pain-item">
+        <span class="pain-mark">03</span>
+        <p class="pain-text">"On m'a dit que l'argent et la foi ne vont pas ensemble. Une partie de moi y croit encore."</p>
+      </div>
+      <div class="pain-item">
+        <span class="pain-mark">04</span>
+        <p class="pain-text">"Je ne sais pas comment passer de la prière à l'action concrète."</p>
+      </div>
+      <div class="pain-item">
+        <span class="pain-mark">05</span>
+        <p class="pain-text">"J'entreprends depuis des années — mais il manque quelque chose spirituellement."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE BREAK -->
+<section class="verse-break">
+  <blockquote>"Cet ebook n'est pas un livre de stratégie.<br>C'est une invitation à bâtir autrement — avec Lui, pour Lui, à travers toi."</blockquote>
+  <cite>✦</cite>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <p class="eyebrow reveal">Pourquoi cet ebook</p>
+  <h2 class="display reveal">Ce que personne ne<br>t'a <em>vraiment appris.</em></h2>
+  <p class="body-text reveal">
+    Il existe des milliers de livres sur l'entrepreneuriat. Des formations sur le business model, les tunnels de vente, le personal branding. Mais presque rien sur ce que ça veut dire de construire une entreprise <em>en tant que chrétien</em> — avec les croyances héritées, la peur de mal entendre Dieu, et la question qui revient sans cesse : est-ce que Sa main est vraiment sur ce que je fais ?
+  </p>
+  <p class="body-text reveal" style="margin-top:16px">
+    J'ai traversé ces questions. En tant qu'entrepreneuse, artiste gospel et écrivaine de romans chrétiens. Et j'ai écrit ce que j'aurais voulu lire au début.
+  </p>
+</section>
+
+<!-- CHAPITRES -->
+<section class="section-wide" style="padding-top:0">
+  <div style="max-width:760px;margin:0 auto">
+    <p class="eyebrow reveal">Ce que tu vas apprendre</p>
+    <h2 class="display reveal">5 chapitres.<br><em>Une transformation.</em></h2>
+  </div>
+  <div class="chapters-grid">
+    <div class="ch-card">
+      <div class="ch-num-label">Chapitre 01</div>
+      <div class="ch-name">L'identité avant la stratégie</div>
+      <div class="ch-desc">Qui es-tu aux yeux de Dieu avant d'être un entrepreneur ? Comprendre ton appel avant de lancer ton offre.</div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-num-label">Chapitre 02</div>
+      <div class="ch-name">Renouveler son intelligence entrepreneuriale</div>
+      <div class="ch-desc">Déconstruire les croyances limitantes héritées — sur l'argent, le succès, la visibilité — à la lumière de la Parole.</div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-num-label">Chapitre 03</div>
+      <div class="ch-name">Entendre Dieu dans les décisions d'affaires</div>
+      <div class="ch-desc">Comment discerner Sa voix dans les choix concrets : lancer, pivoter, tarifer, s'associer, refuser.</div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-num-label">Chapitre 04</div>
+      <div class="ch-name">Bâtir dans l'excellence pour Sa gloire</div>
+      <div class="ch-desc">La discipline et le travail comme actes d'adoration. Ton entreprise est un ministère.</div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-num-label">Chapitre 05</div>
+      <div class="ch-name">Traverser les épreuves sans abandonner</div>
+      <div class="ch-desc">La foi sous pression. Ce que tes crises d'entrepreneur t'apprennent sur Dieu — et sur toi.</div>
+    </div>
+    <div class="ch-card" style="background:var(--gold-pale)">
+      <div class="ch-num-label">Bonus inclus</div>
+      <div class="ch-name">7 Prières & Déclarations pour entrepreneur</div>
+      <div class="ch-desc">Des prières thématiques à confessionner : au lancement, dans le doute, avant une décision majeure, pour les finances.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-section">
+  <div class="bonus-inner">
+    <p class="eyebrow reveal" style="color:var(--gold)">Le bonus qui change tout</p>
+    <h2 class="display reveal" style="color:var(--cream)">Des prières concrètes<br><em>pour chaque étape.</em></h2>
+    <div class="bonus-card reveal">
+      <div class="bonus-badge">Inclus gratuitement</div>
+      <div class="bonus-title">7 Prières & Déclarations pour entrepreneur chrétien</div>
+      <p class="bonus-desc">Parce que la foi sans actes est morte — et les actes sans prière sont fragiles. Voici 7 prières que tu peux confessionner à voix haute, chaque jour, dans chaque saison de ton parcours.</p>
+      <div class="prayers-list">
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Prière du lancement — quand tu oses commencer</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Prière dans le doute — quand tu ne vois pas le chemin</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Prière avant une grande décision</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Déclaration de provision — pour tes finances</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Prière pour la vision — quand le feu s'éteint</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Prière contre la comparaison et le découragement</span></div>
+        <div class="prayer-item"><span class="prayer-cross">✦</span><span class="prayer-text">Déclaration de victoire — à confessionner chaque matin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTORITÉ -->
+<section class="authority-section">
+  <div class="authority-inner">
+    <div class="authority-text">
+      <p class="eyebrow reveal">Qui je suis</p>
+      <h2 class="display reveal">Pas une théorie.<br><em>Une expérience vécue.</em></h2>
+      <p class="body-text reveal" style="margin-top:20px;font-size:15px">
+        Ce que tu liras dans cet ebook n'est pas sorti d'une salle de cours. C'est ce que j'ai appris en vivant — en échouant, en me relevant, en cherchant Sa face à chaque carrefour.
+      </p>
+    </div>
+    <div>
+      <div class="credential reveal">
+        <div class="cred-mark"></div>
+        <div class="cred-body">
+          <div class="cred-title">Entrepreneuse</div>
+          <div class="cred-sub">Fondatrice de MYERA, marque capillaire luxe. J'ai appris à aligner vision divine et exécution concrète.</div>
+        </div>
+      </div>
+      <div class="credential reveal">
+        <div class="cred-mark"></div>
+        <div class="cred-body">
+          <div class="cred-title">Artiste gospel</div>
+          <div class="cred-sub">La création comme ministère. J'ai appris à servir avec excellence sans perdre le sens du sacré.</div>
+        </div>
+      </div>
+      <div class="credential reveal">
+        <div class="cred-mark"></div>
+        <div class="cred-body">
+          <div class="cred-title">Écrivaine de romans chrétiens</div>
+          <div class="cred-sub">Mettre des mots sur la foi, le doute, la grâce. Témoigner par la narration de ce que Dieu accomplit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE BREAK 2 -->
+<section class="verse-break">
+  <blockquote>"Car nous sommes son chef-d'œuvre, créés en Jésus-Christ pour de bonnes œuvres que Dieu a préparées d'avance afin que nous les pratiquions."</blockquote>
+  <cite>Éphésiens 2:10</cite>
+</section>
+
+<!-- OFFRE -->
+<section class="offer-section" id="offre">
+  <p class="eyebrow reveal" style="color:var(--gold)">L'ebook complet</p>
+  <h2 class="display reveal" style="color:var(--cream);max-width:480px;margin:0 auto">Tout ce dont tu as<br><em>besoin pour commencer.</em></h2>
+
+  <div class="offer-box reveal">
+    <div class="offer-title">Bâtir avec Dieu</div>
+    <div style="font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#5A5240;margin-bottom:20px">Le guide du chrétien entrepreneur</div>
+    <div class="offer-price">9€</div>
+    <div class="offer-price-note">Prix de lancement · Accès immédiat</div>
+
+    <div class="offer-includes">
+      <div class="offer-line">
+        <span class="offer-check">✦</span>
+        <span class="offer-line-text"><strong>Les 5 chapitres complets</strong> — PDF téléchargeable immédiatement</span>
+      </div>
+      <div class="offer-line">
+        <span class="offer-check">✦</span>
+        <span class="offer-line-text"><strong>Exercices pratiques</strong> à la fin de chaque chapitre — pour passer de la lecture à l'action</span>
+      </div>
+      <div class="offer-line">
+        <span class="offer-check">✦</span>
+        <span class="offer-line-text"><strong>7 Prières & Déclarations</strong> pour entrepreneur — le bonus que tu vas garder toute ta vie</span>
+      </div>
+      <div class="offer-line">
+        <span class="offer-check">✦</span>
+        <span class="offer-line-text"><strong>Accès à la communauté privée</strong> des bâtisseurs — pour continuer à grandir avec d'autres chrétiens entrepreneurs</span>
+      </div>
+    </div>
+
+    <div class="offer-divider"></div>
+    <a href="#" class="btn-primary" style="width:100%;text-align:center;display:block">Obtenir l'ebook maintenant</a>
+    <p style="font-size:12px;color:#4A4435;margin-top:16px;letter-spacing:0.05em">Paiement sécurisé · Livraison par email instantanée</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-section">
+  <p class="eyebrow reveal">Une dernière chose</p>
+  <h2 class="display reveal" style="text-align:center">Ce n'est pas un hasard<br>si tu lis <em>ces mots.</em></h2>
+  <p class="body-text reveal" style="text-align:center">
+    Il y a quelque chose que Dieu t'a confié. Une vision. Un appel. Et tu es arrivé ici pour une raison. Cet ebook est peut-être la première pierre de ce que tu es venu bâtir.
+  </p>
+  <div class="final-cta-group">
+    <a href="#offre" class="btn-primary">Je commence aujourd'hui</a>
+    <p class="final-note">"Commence par chercher le Royaume — tout le reste te sera donné par-dessus." — Matthieu 6:33</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Bâtir avec Dieu</div>
+  <p class="footer-note">Foi · Entrepreneuriat · Renouvellement · Excellence</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .pain-item, .ch-card').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // Sticky CTA
+  const stickyCta = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) stickyCta.classList.add('show');
+    else stickyCta.classList.remove('show');
+  });
+</script>
+</body>
+</html>
